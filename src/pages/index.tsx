@@ -4,6 +4,8 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import AskAiRow from '@site/src/components/AskAiRow';
+import SkillInstall from '@site/src/components/SkillInstall';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
@@ -31,6 +33,8 @@ function HomepageHeader() {
               GitHub
             </Link>
           </div>
+          <AskAiRow />
+          <SkillInstall />
         </div>
         <div className={styles.heroImage}>
           <img src="/img/logo_large.png" alt="Pedantigo Mascot" className={styles.heroLogo} />
