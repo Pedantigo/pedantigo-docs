@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.4] - 2026-12-01
+
+### Changed
+
+* Fixed nested validation: `Validate()` now runs on nested structs, slice elements, and map values that implement `Validatable`, not just the root struct. The interface is detected once per type at validator creation and invoked after tag checks at every nesting level, with errors carrying the nested field path, by @tushar2708
+* Bumped the Echo plugin (`pedantigoecho/v2`) to echo v4.16.0 and raised its Go directive to 1.25.0 to match the Echo release used by consuming services, by @tushar2708
+
+---
+
 ## [2.1.3] - 2026-09-03
 
 ### Changed
