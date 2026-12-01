@@ -4,6 +4,42 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+// Docusaurus puts a zero-width "Direct link to ..." anchor after every h2-h6 heading, and React
+// leaves <!-- --> separator comments in the markup. Both survive the HTML-to-Markdown conversion
+// that builds llms-full.txt and the per-page .md files (the llms.txt index only holds titles and
+// descriptions), so they are dropped from the HTML tree before that conversion runs (plugin
+// option content.beforeDefaultRehypePlugins).
+const stripDocusaurusArtifacts = () => (tree: any) => {
+  const prune = (node: any) => {
+    if (!node.children) return;
+    node.children = node.children.filter((child: any) => {
+      if (child.type === 'comment') return false;
+      if (child.type === 'element' && child.tagName === 'a') {
+        const classes = child.properties?.className;
+        const list = Array.isArray(classes) ? classes : [classes];
+        if (list.includes('hash-link')) return false;
+      }
+      return true;
+    });
+    node.children.forEach(prune);
+  };
+  prune(tree);
+};
+
+// The plugin rewrites an internal link to a route registered with a trailing slash
+// (/docs/plugins/) into "/docs/plugins/.md", but the page's markdown file is
+// "/docs/plugins.md". This remark plugin runs on the Markdown tree after the links
+// were rewritten (content.remarkPlugins) and drops the stray slash before ".md".
+const fixTrailingSlashMdLinks = () => (tree: any) => {
+  const fix = (node: any) => {
+    if (node.type === 'link' && typeof node.url === 'string') {
+      node.url = node.url.replace(/\/\.md(?=$|[?#])/, '.md');
+    }
+    (node.children ?? []).forEach(fix);
+  };
+  fix(tree);
+};
+
 const config: Config = {
   title: 'Pedantigo',
   tagline: 'Pydantic-inspired validation for Go',
@@ -81,20 +117,20 @@ const config: Config = {
         content: {
           enableMarkdownFiles: true,
           enableLlmsFullTxt: true,
-          relativePaths: true,
+          // Absolute links (https://pedantigo.dev/...), so the files stay correct when copied
+          // or pasted somewhere else, as llms-full.txt is.
+          relativePaths: false,
           includeDocs: true,
           includeVersionedDocs: false,
-          includeBlog: true,
+          // The blog is not part of the llms files: its 2024 post uses the v1 API.
+          includeBlog: false,
           includePages: false,
           includeGeneratedIndex: true,
           rehypeProcessTables: true,
           remarkGfm: true,
-          excludeRoutes: [
-            '/blog/tags/**',
-            '/blog/authors/**',
-            '/blog/archive',
-            '/docs/category/**',
-          ],
+          excludeRoutes: ['/docs/category/**'],
+          beforeDefaultRehypePlugins: [stripDocusaurusArtifacts],
+          remarkPlugins: [fixTrailingSlashMdLinks],
         },
 
         // Category ordering - getting started first
@@ -107,7 +143,6 @@ const config: Config = {
           '/docs/advanced/**',
           '/docs/examples/**',
           '/docs/migration/**',
-          '/blog/**',
         ],
 
         // External links to include
@@ -119,7 +154,7 @@ const config: Config = {
           },
           {
             title: 'Go Package Reference',
-            url: 'https://pkg.go.dev/github.com/Pedantigo/pedantigo',
+            url: 'https://pkg.go.dev/github.com/Pedantigo/pedantigo/v2/validator',
             description: 'Official Go documentation',
           },
           {
