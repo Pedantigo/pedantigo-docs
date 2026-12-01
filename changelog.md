@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.5] - 2026-12-01
+
+### Changed
+
+## Breaking Changes
+* The module path has moved to the **Pedantigo** GitHub org. Update your imports and `go.mod` require lines (the `/v2` major version is unchanged — only the org segment differs):
+  * `github.com/SmrutAI/pedantigo/v2` → `github.com/Pedantigo/pedantigo/v2`
+  * `github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2` → `github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2`
+  * `github.com/SmrutAI/pedantigo/plugins/web/pedantigogin/v2` → `github.com/Pedantigo/pedantigo/plugins/web/pedantigogin/v2`
+* Moved the repository to the Pedantigo GitHub org and renamed the Go module path for the root module and both web plugins (echo, gin), updating every import and `go.mod` module/require/replace line by @tushar2708
+
+---
+
 ## [2.1.4] - 2026-12-01
 
 ### Changed
