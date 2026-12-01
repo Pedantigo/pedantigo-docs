@@ -1,0 +1,37 @@
+name: CI
+
+# Validates docs changes before they reach main: the same checks as the local
+# pre-commit hooks (tsc type-check, then the full Docusaurus build). The steps
+# are the `make check` target, so local and CI cannot drift apart. Deploying is
+# handled separately by deploy.yml.
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # setup (fresh clones of pedantigo + benchmarks), npm ci, tsc --noEmit,
+      # then npm run build — identical to deploy.yml's steps.
+      - name: Typecheck and build
+        run: make check

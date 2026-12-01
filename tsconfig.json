@@ -2,7 +2,11 @@
   // This file is not used in compilation. It is here just for a nice editor experience.
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": "."
+    "baseUrl": ".",
+    // Type-check only: Docusaurus compiles TS itself via webpack/babel. Repeated
+    // here (also inherited) so tsc never writes .js beside sources, even if the
+    // "extends" above fails to resolve (e.g. node_modules not installed).
+    "noEmit": true
   },
   "exclude": [".docusaurus", "build"]
 }

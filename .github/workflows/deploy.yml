@@ -25,10 +25,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Clone pedantigo
-        run: git clone --depth 1 https://github.com/SmrutAI/pedantigo.git pedantigo
+        run: git clone --depth 1 https://github.com/Pedantigo/pedantigo.git pedantigo
 
       - name: Clone pedantigo-benchmarks
-        run: git clone --depth 1 https://github.com/SmrutAI/pedantigo-benchmarks.git pedantigo-benchmarks
+        run: git clone --depth 1 https://github.com/Pedantigo/pedantigo-benchmarks.git pedantigo-benchmarks
 
       - name: Copy benchmark report
         run: cp pedantigo-benchmarks/BENCHMARK.md pedantigo/docs/benchmarks.md || echo "No BENCHMARK.md yet"
@@ -88,6 +88,9 @@ jobs:
           git add versioned_docs versioned_sidebars versions.json
           git diff --staged --quiet || git commit -m "docs: update version $VERSION"
           git push || true
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Build
         run: npm run build

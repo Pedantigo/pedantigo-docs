@@ -19,7 +19,7 @@ const config: Config = {
   baseUrl: '/',
 
   // GitHub pages deployment config
-  organizationName: 'SmrutAI',
+  organizationName: 'Pedantigo',
   projectName: 'pedantigo',
 
   onBrokenLinks: 'throw',
@@ -42,7 +42,7 @@ const config: Config = {
         docs: {
           path: 'pedantigo/docs',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/SmrutAI/pedantigo/edit/main/docs/',
+          editUrl: 'https://github.com/Pedantigo/pedantigo/edit/main/docs/',
         },
         blog: {
           showReadingTime: true,
@@ -50,7 +50,7 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          editUrl: 'https://github.com/SmrutAI/pedantigo-docs/edit/main/',
+          editUrl: 'https://github.com/Pedantigo/pedantigo-docs/edit/main/',
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
           onUntruncatedBlogPosts: 'warn',
@@ -114,12 +114,12 @@ const config: Config = {
         optionalLinks: [
           {
             title: 'GitHub Repository',
-            url: 'https://github.com/SmrutAI/pedantigo',
+            url: 'https://github.com/Pedantigo/pedantigo',
             description: 'Source code and issue tracker',
           },
           {
             title: 'Go Package Reference',
-            url: 'https://pkg.go.dev/github.com/SmrutAI/pedantigo',
+            url: 'https://pkg.go.dev/github.com/Pedantigo/pedantigo',
             description: 'Official Go documentation',
           },
           {
@@ -171,12 +171,12 @@ const config: Config = {
           position: 'left',
         },
         {
-          href: 'https://pkg.go.dev/github.com/SmrutAI/pedantigo',
+          href: 'https://pkg.go.dev/github.com/Pedantigo/pedantigo',
           label: 'Go Reference',
           position: 'right',
         },
         {
-          href: 'https://github.com/SmrutAI/pedantigo',
+          href: 'https://github.com/Pedantigo/pedantigo',
           label: 'GitHub',
           position: 'right',
         },
@@ -195,7 +195,7 @@ const config: Config = {
             },
             {
               label: 'Go Reference',
-              href: 'https://pkg.go.dev/github.com/SmrutAI/pedantigo',
+              href: 'https://pkg.go.dev/github.com/Pedantigo/pedantigo',
             },
           ],
         },
@@ -204,11 +204,11 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/SmrutAI/pedantigo',
+              href: 'https://github.com/Pedantigo/pedantigo',
             },
             {
               label: 'Issues',
-              href: 'https://github.com/SmrutAI/pedantigo/issues',
+              href: 'https://github.com/Pedantigo/pedantigo/issues',
             },
           ],
         },
@@ -221,12 +221,12 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/SmrutAI/pedantigo',
+              href: 'https://github.com/Pedantigo/pedantigo',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} SmrutAI. Built with ❤️ by <a href="https://smrut.ai" target="_blank" rel="noopener noreferrer">smrut.ai</a>`,
+      copyright: `Copyright © ${new Date().getFullYear()} Pedantigo. Built with ❤️ by <a href="https://smritea.ai" target="_blank" rel="noopener noreferrer">smritea.ai</a>`,
     },
 
     // Syntax highlighting

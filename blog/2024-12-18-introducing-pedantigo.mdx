@@ -1,7 +1,7 @@
 ---
 slug: introducing-pedantigo
 title: Introducing Pedantigo - Type-Safe Validation for Go
-authors: [smrutai]
+authors: [Pedantigo]
 tags: [go, validation, release, pydantic]
 ---
 
@@ -109,7 +109,7 @@ user, err := validator.Unmarshal(jsonData)
 ## Getting Started
 
 ```bash
-go get github.com/smrutai/pedantigo
+go get github.com/Pedantigo/pedantigo
 ```
 
 Then define your struct with validation tags:
@@ -119,7 +119,7 @@ package main
 
 import (
     "fmt"
-    "github.com/smrutai/pedantigo"
+    "github.com/Pedantigo/pedantigo"
 )
 
 type CreateUserRequest struct {
@@ -160,6 +160,6 @@ func main() {
 - [Documentation](https://pedantigo.dev)
 - [Quick Start Guide](/docs/getting-started/quickstart)
 - [Constraints Reference](/docs/concepts/constraints)
-- [GitHub Repository](https://github.com/SmrutAI/pedantigo)
+- [GitHub Repository](https://github.com/Pedantigo/pedantigo)
 
-We built Pedantigo while developing [smrut.ai](https://smrut.ai), where reliable JSON validation is critical for AI agent interactions. We hope it helps your projects too!
+We built Pedantigo while developing [smritea.ai](https://smritea.ai), where reliable JSON validation is critical for AI agent interactions. We hope it helps your projects too!

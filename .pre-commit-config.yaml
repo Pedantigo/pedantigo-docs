@@ -1,0 +1,43 @@
+# Pre-commit hooks for pedantigo-docs
+#
+# Purpose: catch compilation/type errors and broken MDX/config early, before a
+# commit lands a site that fails to build.
+#
+# Setup:
+#   brew install pre-commit   # or: pip install pre-commit
+#   pre-commit install
+#
+# Usage:
+#   pre-commit run --all-files
+#   pre-commit run docs-tsc
+#   pre-commit run docs-build
+#
+# Skip temporarily:
+#   git commit --no-verify -m "message"
+#
+# Note: these hooks mirror .github/workflows (typecheck, then the same build as
+# deploy.yml). The build hook refreshes the pedantigo/benchmarks content clones
+# (network) and is intentionally thorough, so it is slower than a typecheck.
+# `make` installs node_modules automatically when missing.
+
+repos:
+  - repo: local
+    hooks:
+      # 1. Type-check first (fast, fails early). Never emits (tsc --noEmit).
+      - id: docs-tsc
+        name: tsc type-check
+        description: Runs `tsc --noEmit` over the TypeScript sources and config
+        entry: make typecheck
+        language: system
+        pass_filenames: false
+        files: '\.(ts|tsx|json)$'
+
+      # 2. Full build, same steps as the CI deploy workflow: refresh the
+      #    pedantigo/benchmarks content clones, then `npm run build`.
+      - id: docs-build
+        name: Docusaurus build
+        description: Refreshes content clones, then runs the full Docusaurus production build
+        entry: make build
+        language: system
+        pass_filenames: false
+        files: '\.(ts|tsx|js|jsx|mjs|cjs|json|md|mdx|css)$'

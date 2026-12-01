@@ -7,7 +7,7 @@
 
 set -e
 
-REPO="SmrutAI/pedantigo"
+REPO="Pedantigo/pedantigo"
 CHANGELOG_FILE="${1:-changelog.md}"
 
 # Check if gh is available

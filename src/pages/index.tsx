@@ -26,7 +26,7 @@ function HomepageHeader() {
             </Link>
             <Link
               className="button button--outline button--lg"
-              href="https://github.com/smrutai/pedantigo"
+              href="https://github.com/Pedantigo/pedantigo"
               style={{marginLeft: '1rem'}}>
               GitHub
             </Link>

@@ -1,6 +1,6 @@
 # Pedantigo Documentation Site
 
-Documentation website for [Pedantigo](https://github.com/SmrutAI/pedantigo).
+Documentation website for [Pedantigo](https://github.com/Pedantigo/pedantigo).
 
 Built with [Docusaurus](https://docusaurus.io/) | Live at [pedantigo.dev](https://pedantigo.dev)
 
@@ -8,7 +8,7 @@ Built with [Docusaurus](https://docusaurus.io/) | Live at [pedantigo.dev](https:
 
 ```
 pedantigo-docs/
-├── pedantigo/          # Git submodule → SmrutAI/pedantigo
+├── pedantigo/          # Git submodule → Pedantigo/pedantigo
 │   └── docs/           # Documentation markdown files
 ├── src/                # React components, custom pages
 ├── static/             # Static assets (logo, favicon)
@@ -21,7 +21,7 @@ pedantigo-docs/
 
 ```bash
 # Clone with submodule
-git clone --recurse-submodules git@github.com:SmrutAI/pedantigo-docs.git
+git clone --recurse-submodules git@github.com:Pedantigo/pedantigo-docs.git
 cd pedantigo-docs
 
 # Or if already cloned
@@ -120,6 +120,6 @@ Manual trigger: Actions → "Deploy to GitHub Pages" → Run workflow
 
 ## Links
 
-- [Pedantigo Library](https://github.com/SmrutAI/pedantigo)
-- [Go Reference](https://pkg.go.dev/github.com/SmrutAI/pedantigo)
+- [Pedantigo Library](https://github.com/Pedantigo/pedantigo)
+- [Go Reference](https://pkg.go.dev/github.com/Pedantigo/pedantigo)
 - [Docusaurus Documentation](https://docusaurus.io/docs)
