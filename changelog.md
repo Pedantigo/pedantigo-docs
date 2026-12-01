@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.6] - 2026-12-01
+
+### Changed
+
+* Added an "Ask an AI about Pedantigo" row to the README, with ChatGPT, Claude, Perplexity and Grok links, and an `npx skills add Pedantigo/skills` command that installs the agent skill teaching coding agents to use Pedantigo correctly by @tushar2708
+* Added a "Use Pedantigo with AI" docs page and an intro-page section, with prompts to find where Pedantigo fits in a project or to review existing usage by @tushar2708
+* Added descriptions to eight docs pages so llms.txt shows readable summaries, and corrected the Echo and Gin plugin install commands from the stale v2.1.0 to the current version by @tushar2708
+
+---
+
 ## [2.1.5] - 2026-12-01
 
 ### Changed
